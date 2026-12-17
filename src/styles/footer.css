@@ -23,9 +23,7 @@
 
 .ms-footer-main {
   width: 100%;
-  max-width: 1380px;
-  margin: 0 auto;
-  padding: 6.5rem 1.25rem 4rem;
+  padding: 6.5rem var(--ms-container-pad) 4rem;
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -191,9 +189,8 @@
 }
 
 .ms-footer-bottom-inner {
-  max-width: 1380px;
-  margin: 0 auto;
-  padding: 1rem 1.25rem;
+  width: 100%;
+  padding: 1rem var(--ms-container-pad);
   display: flex;
   align-items: center;
   justify-content: space-between;

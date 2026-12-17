@@ -10,11 +10,11 @@
 .wheel-banner-stage {
   position: relative;
   width: 100%;
-  min-height: max(92vh, 840px);
+  min-height: 89vh;
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  padding: 64px max(36px, calc((100vw - 1440px) / 2)) 110px;
+  padding: 64px max(36px, calc((88vw - 1440px) / 2)) 110px;
   overflow: visible;
 }
 
@@ -122,7 +122,7 @@
 .wheel-orbit-wrapper {
   position: absolute;
   left: 68%;
-  top: calc(50% + 60px);
+  top: calc(50% + 40px);
   width: 0;
   height: 0;
   z-index: 5;

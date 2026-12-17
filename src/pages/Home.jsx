@@ -2,6 +2,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
 import { useEffect, useRef, useState } from 'react'
+import FeaturedProjects from '../components/FeaturedProjects.jsx'
 import Footer from '../components/Footer.jsx'
 import Header from '../components/Header.jsx'
 import HeroSection from '../components/HeroSection.jsx'
@@ -62,6 +63,7 @@ export default function Home() {
       />
       <main>
         <HeroSection />
+        <FeaturedProjects />
       </main>
       <Footer />
     </div>

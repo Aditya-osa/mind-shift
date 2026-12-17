@@ -69,7 +69,7 @@ export default function HeroSection() {
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: section,
-          start: 'top top',
+          start: 'top 86px',
           end: '+=2200',
           pin: true,
           pinType: 'transform',

@@ -1,6 +1,7 @@
 @import './styles/header.css';
 @import './styles/split-menu.css';
 @import './styles/hero-wheel.css';
+@import './styles/featured-projects.css';
 @import './styles/footer.css';
 
 :root {
@@ -24,6 +25,8 @@
   --card-width: 146px;
   --card-height: 180px;
   --card-radius: 18px;
+  --ms-gutter: max(36px, calc((88vw - 1440px) / 2));
+  --ms-container-pad: calc(var(--ms-gutter) + 3vw);
 }
 
 *,
@@ -50,4 +53,22 @@ textarea {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+}
+
+.ms-container {
+  width: 100%;
+  padding-left: var(--ms-container-pad);
+  padding-right: var(--ms-container-pad);
+}
+
+@media (max-width: 991px) {
+  :root {
+    --ms-container-pad: 4vw;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --ms-container-pad: 20px;
+  }
 }
