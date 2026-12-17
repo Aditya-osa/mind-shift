@@ -32,10 +32,17 @@
 
 .ms-footer-top {
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
+  grid-template-columns: 1.25fr 0.75fr;
   gap: 2.5rem;
   padding-bottom: 5rem;
   border-bottom: 1px solid rgba(246, 244, 239, 0.2);
+}
+
+.ms-footer-pitch {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
 }
 
 .ms-footer-eyebrow {
@@ -44,20 +51,25 @@
   font-size: 0.85rem;
   letter-spacing: 0.08em;
   color: #C9A468;
-  margin-bottom: 1rem;
+  margin: 0 0 1rem;
 }
 
 .ms-footer-headline {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: clamp(2.15rem, 3.8vw, 3.25rem);
+  font-size: clamp(2.2rem, 3.6vw, 3.6rem);
   font-weight: 600;
-  line-height: 1.06;
-  letter-spacing: -0.02em;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
   color: #FFFFFF;
 }
 
-.ms-footer-headline span {
+.ms-footer-line {
+  display: block;
+}
+
+.ms-footer-headline em {
+  font-style: normal;
   color: #C9A468;
 }
 

@@ -117,9 +117,12 @@ export default function Footer() {
                 INSIGHTFUL INTEGRATED OUTREACH.
               </span>
               <h2 className="ms-footer-headline">
-                EVERY BRAND HAS A <span>PERCEPTION</span>.
-                <br />
-                EVERY PERCEPTION CAN <span>SHIFT</span>.
+                <span className="ms-footer-line">
+                  EVERY BRAND HAS A <em>PERCEPTION</em>.
+                </span>
+                <span className="ms-footer-line">
+                  EVERY PERCEPTION CAN <em>SHIFT</em>.
+                </span>
               </h2>
               <p className="ms-footer-copy">
                 We bring together strategic intelligence, creative distinction
