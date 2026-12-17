@@ -9,19 +9,27 @@
 }
 
 .ms-footer {
-  background: #000000;
+  position: relative;
+  background: #F4F0E8;
   color: #F6F4EF;
   min-height: 92vh;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  border-radius: 0;
   overflow: hidden;
-  transform-origin: center center;
-  will-change: transform, border-radius;
+}
+
+.ms-footer-bg {
+  position: absolute;
+  inset: 0;
+  background: #000000;
+  z-index: 0;
+  will-change: clip-path;
 }
 
 .ms-footer-main {
+  position: relative;
+  z-index: 1;
   width: 100%;
   padding: 6.5rem var(--ms-container-pad) 4rem;
   flex: 1;
@@ -196,6 +204,8 @@
 }
 
 .ms-footer-bottom {
+  position: relative;
+  z-index: 1;
   background: #020202;
   color: #F6F4EF;
 }

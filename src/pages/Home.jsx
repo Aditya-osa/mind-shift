@@ -2,11 +2,17 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
 import { useEffect, useRef, useState } from 'react'
+import ContactCTA from '../components/ContactCTA.jsx'
+import ExploreBrief from '../components/ExploreBrief.jsx'
 import FeaturedProjects from '../components/FeaturedProjects.jsx'
 import Footer from '../components/Footer.jsx'
 import Header from '../components/Header.jsx'
 import HeroSection from '../components/HeroSection.jsx'
+import InstagramSection from '../components/InstagramSection.jsx'
+import MarqueeClients from '../components/MarqueeClients.jsx'
+import ServicesSection from '../components/ServicesSection.jsx'
 import SplitMenu from '../components/SplitMenu.jsx'
+import StudiosSection from '../components/StudiosSection.jsx'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -64,6 +70,12 @@ export default function Home() {
       <main>
         <HeroSection />
         <FeaturedProjects />
+        <ExploreBrief />
+        <ServicesSection />
+        <MarqueeClients />
+        <InstagramSection />
+        <StudiosSection />
+        <ContactCTA />
       </main>
       <Footer />
     </div>

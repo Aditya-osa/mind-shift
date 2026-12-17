@@ -60,13 +60,15 @@ const LEGAL_LINKS = ['PRIVACY POLICY', 'TERMS & CONDITIONS', 'ACCESSIBILITY']
 export default function Footer() {
   const stageRef = useRef(null)
   const footerRef = useRef(null)
+  const bgRef = useRef(null)
   const wordmarkRef = useRef(null)
 
   useEffect(() => {
     const stage = stageRef.current
     const footer = footerRef.current
+    const bg = bgRef.current
     const wordmark = wordmarkRef.current
-    if (!stage || !footer) return
+    if (!stage || !footer || !bg) return
 
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({
@@ -78,21 +80,17 @@ export default function Footer() {
         },
       })
 
-      tl.to(stage, { padding: '2.5rem 3.5rem 2rem', ease: 'none' }, 0)
-      tl.to(
-        footer,
-        {
-          borderRadius: 32,
-          scale: 0.95,
-          ease: 'none',
-        },
+      tl.fromTo(
+        bg,
+        { clipPath: 'inset(0px 0px 0px 0px round 0px)' },
+        { clipPath: 'inset(24px 36px 20px 36px round 32px)', ease: 'none' },
         0,
       )
       if (wordmark) {
         tl.fromTo(
           wordmark,
-          { y: 28, letterSpacing: '-0.05em' },
-          { y: 0, letterSpacing: '-0.015em', ease: 'none' },
+          { y: 28 },
+          { y: 0, ease: 'none' },
           0,
         )
       }
@@ -104,6 +102,7 @@ export default function Footer() {
   return (
     <div ref={stageRef} className="ms-footer-stage">
       <footer ref={footerRef} className="ms-footer">
+        <div ref={bgRef} className="ms-footer-bg" aria-hidden="true" />
         <div className="ms-footer-main">
           <div className="ms-footer-top">
             <motion.div
