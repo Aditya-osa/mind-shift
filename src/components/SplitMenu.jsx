@@ -81,7 +81,7 @@ export default function SplitMenu({ isOpen, onClose }) {
           [leftPanel, rightPanel],
           {
             xPercent: 0,
-            duration: 0.95,
+            duration: 0.65,
             ease: 'power3.inOut',
           },
           0,
@@ -91,11 +91,11 @@ export default function SplitMenu({ isOpen, onClose }) {
           {
             y: 0,
             opacity: 1,
-            duration: 0.75,
-            stagger: 0.065,
+            duration: 0.55,
+            stagger: 0.045,
             ease: 'power3.out',
           },
-          0.42,
+          0.3,
         )
 
       timelineRef.current = tl
