@@ -1,0 +1,239 @@
+/* Split-Screen Full-Viewport Menu */
+.ms-split-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.ms-split-panel {
+  width: 50%;
+  height: 100%;
+  background: #080808;
+  color: #F4F0E8;
+  padding: clamp(2rem, 4.5vw, 4rem) clamp(1.75rem, 5vw, 5rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  will-change: transform;
+}
+
+.ms-split-left {
+  background: #F4F0E8;
+  color: #141518;
+  border-right: 1px solid rgba(20, 21, 24, 0.1);
+}
+
+.ms-split-left .ms-split-eyebrow,
+.ms-split-left .ms-split-num {
+  color: #1D3C2D;
+}
+
+.ms-split-left .ms-split-link {
+  color: #141518;
+}
+
+.ms-split-left .ms-split-link:hover {
+  color: #1D3C2D;
+}
+
+.ms-split-top {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.ms-split-right-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.ms-split-brand-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+.ms-split-logo-lg {
+  display: block;
+  width: clamp(210px, 26vw, 340px);
+  height: auto;
+}
+
+.ms-split-social-row {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.ms-split-social-icon,
+.ms-split-social-icon.ms-split-reveal {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  background: #1D3C2D;
+  color: #F4F0E8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.ms-split-social-icon svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+  flex-shrink: 0;
+}
+
+.ms-split-social-icon:hover {
+  background: #C9A468;
+  color: #080808;
+  transform: translateY(-2px);
+}
+
+.ms-split-left .ms-split-tagline {
+  color: #141518;
+}
+
+.ms-split-left .ms-split-bottom {
+  border-top-color: rgba(20, 21, 24, 0.12);
+}
+
+.ms-split-eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #A4B58A;
+}
+
+.ms-split-close {
+  border: 1px solid rgba(164, 181, 138, 0.45);
+  background: transparent;
+  color: #F4F0E8;
+  border-radius: 999px;
+  padding: 0.5rem 1.15rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.ms-split-close:hover {
+  background: #A4B58A;
+  border-color: #A4B58A;
+  color: #080808;
+}
+
+.ms-reveal-mask {
+  overflow: hidden;
+}
+
+.ms-split-reveal {
+  display: block;
+  will-change: transform, opacity;
+}
+
+.ms-split-nav {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.45rem, 1vh, 0.8rem);
+}
+
+.ms-split-link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 1.15rem;
+  color: #F4F0E8;
+  text-decoration: none;
+  font-family: var(--font-serif);
+  font-size: clamp(1.7rem, 3.1vw, 2.75rem);
+  font-weight: 500;
+  line-height: 1.06;
+  letter-spacing: -0.015em;
+  transition: color 0.2s ease, transform 0.25s ease;
+}
+
+.ms-split-num {
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: #A4B58A;
+}
+
+.ms-split-link:hover {
+  color: #A4B58A;
+  transform: translateX(8px);
+}
+
+.ms-split-bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(244, 240, 232, 0.12);
+}
+
+.ms-split-tagline {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.25rem;
+  color: #F4F0E8;
+}
+
+.ms-split-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.ms-split-social-link {
+  color: #A4B58A;
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  transition: color 0.2s ease;
+}
+
+.ms-split-social-link:hover {
+  color: #F4F0E8;
+}
+
+@media (max-width: 720px) {
+  .ms-split-menu {
+    flex-direction: column;
+  }
+
+  .ms-split-panel {
+    width: 100%;
+    height: 50%;
+    padding: 1.5rem 1.25rem;
+  }
+
+  .ms-split-left {
+    border-right: 0;
+    border-bottom: 1px solid rgba(244, 240, 232, 0.12);
+  }
+
+  .ms-split-logo-lg {
+    width: 170px;
+  }
+}

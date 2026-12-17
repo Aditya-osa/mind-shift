@@ -1,0 +1,249 @@
+/* Footer */
+.ms-footer-stage {
+  margin-top: auto;
+  padding: 0;
+  min-height: 112vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.ms-footer {
+  background: #000000;
+  color: #F6F4EF;
+  min-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: 0;
+  overflow: hidden;
+  transform-origin: center center;
+  will-change: transform, border-radius;
+}
+
+.ms-footer-main {
+  width: 100%;
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 6.5rem 1.25rem 4rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.ms-footer-top {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 2.5rem;
+  padding-bottom: 5rem;
+  border-bottom: 1px solid rgba(246, 244, 239, 0.2);
+}
+
+.ms-footer-eyebrow {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  color: #C9A468;
+  margin-bottom: 1rem;
+}
+
+.ms-footer-headline {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(2.15rem, 3.8vw, 3.25rem);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+}
+
+.ms-footer-headline span {
+  color: #C9A468;
+}
+
+.ms-footer-copy {
+  margin: 1.15rem 0 1.6rem;
+  max-width: 480px;
+  color: #F6F4EF;
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.ms-footer-cta {
+  display: inline-block;
+  color: #F6F4EF;
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid rgba(246, 244, 239, 0.45);
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.ms-footer-cta:hover {
+  color: #C9A468;
+  border-color: #C9A468;
+}
+
+.ms-footer-columns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.75rem;
+}
+
+.ms-footer-heading {
+  margin: 0 0 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #C9A468;
+}
+
+.ms-footer-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.ms-footer-list a {
+  color: #F6F4EF;
+  text-decoration: none;
+  font-size: 0.95rem;
+  letter-spacing: 0.03em;
+  transition: color 0.15s ease;
+}
+
+.ms-footer-list a:hover {
+  color: #C9A468;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.ms-footer-social-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.ms-social-tile {
+  width: 54px;
+  height: 54px;
+  border-radius: 10px;
+  background: #C9A468;
+  color: #000000;
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+  transition: background-color 0.16s ease, transform 0.16s ease;
+}
+
+.ms-social-tile svg {
+  width: 28px;
+  height: 28px;
+}
+
+.ms-social-tile:hover {
+  background: #F6F4EF;
+  transform: translateY(-2px);
+}
+
+.ms-footer-brand-row {
+  padding-top: 3rem;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.ms-footer-wordmark {
+  display: inline-block;
+}
+
+.ms-footer-logo {
+  display: block;
+  width: clamp(220px, 28vw, 340px);
+  height: auto;
+  filter: invert(1) hue-rotate(180deg);
+}
+
+.ms-footer-closing {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  letter-spacing: 0.08em;
+  color: #F6F4EF;
+}
+
+.ms-footer-bottom {
+  background: #020202;
+  color: #F6F4EF;
+}
+
+.ms-footer-bottom-inner {
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 1rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+}
+
+.ms-footer-legal {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.ms-footer-legal-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.ms-footer-legal a {
+  color: #F6F4EF;
+  text-decoration: none;
+}
+
+.ms-footer-legal a:hover {
+  color: #C9A468;
+  text-decoration: underline;
+}
+
+.ms-footer-copyright {
+  margin: 0;
+  color: #F6F4EF;
+}
+
+@media (max-width: 900px) {
+  .ms-footer-top {
+    grid-template-columns: 1fr;
+  }
+
+  .ms-footer-columns {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 540px) {
+  .ms-footer-columns {
+    grid-template-columns: 1fr;
+  }
+}

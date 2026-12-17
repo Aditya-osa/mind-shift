@@ -1,0 +1,275 @@
+/* Scroll-Driven Circular Orbit Gallery Wheel Banner */
+.wheel-banner-section {
+  position: relative;
+  width: 100%;
+  background-color: #F6F4EF;
+  overflow: hidden;
+}
+
+.wheel-banner-stage {
+  position: relative;
+  width: 100%;
+  height: 88vh;
+  min-height: 620px;
+  max-height: 880px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 40px max(36px, calc((100vw - 1440px) / 2)) 24px;
+  overflow: hidden;
+}
+
+.wheel-banner-watermark {
+  position: absolute;
+  left: 3vw;
+  bottom: -4vw;
+  font-size: 16vw;
+  font-weight: 700;
+  line-height: 0.8;
+  color: rgba(29, 60, 45, 0.045);
+  text-transform: uppercase;
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+  z-index: 1;
+}
+
+.wheel-banner-content {
+  position: relative;
+  z-index: 10;
+  max-width: min(580px, 44vw);
+  flex-shrink: 0;
+  margin-left: 3vw;
+}
+
+.khil-hero-eyebrow-tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #1D3C2D;
+  margin-bottom: 14px;
+}
+
+.wheel-banner-heading {
+  margin: 0 0 18px;
+  font-family: var(--font-serif);
+  font-size: clamp(3rem, 5.2vw, 5.1rem);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  color: #141518;
+}
+
+.hero-heading-line {
+  display: block;
+}
+
+.hero-heading-accent {
+  font-style: italic;
+  color: #C9A468;
+}
+
+.wheel-banner-desc {
+  margin: 0 0 28px;
+  max-width: 430px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #4b5058;
+}
+
+.button-group {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.wheel-banner-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background-color: #1D3C2D;
+  color: #F6F4EF;
+  padding: 14px 30px;
+  border-radius: 50px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  box-shadow: 0 10px 24px rgba(29, 60, 45, 0.18);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease, color 0.3s ease;
+}
+
+.wheel-banner-btn:hover {
+  background-color: #C9A468;
+  color: #020202;
+  transform: translateY(-2px);
+}
+
+.wheel-banner-btn .btn-arrow {
+  font-size: 15px;
+  line-height: 1;
+  transition: transform 0.3s ease;
+}
+
+.wheel-banner-btn:hover .btn-arrow {
+  transform: translate(2px, -2px);
+}
+
+/* Right Orbit Assembly */
+.wheel-orbit-wrapper {
+  position: absolute;
+  left: 68%;
+  top: calc(50% + 12px);
+  width: 0;
+  height: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.gallery-circle-wheel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.gallery-wheel-orbit-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: calc(var(--wheel-radius) * 2);
+  height: calc(var(--wheel-radius) * 2);
+  border-radius: 50%;
+  border: 1.5px dashed rgba(29, 60, 45, 0.16);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.gallery-image-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--card-width);
+  height: var(--card-height);
+  margin-left: calc(-1 * var(--card-width) / 2);
+  margin-top: calc(-1 * var(--card-height) / 2);
+  border-radius: var(--card-radius);
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: 0 20px 42px -6px rgba(2, 2, 2, 0.16), 0 6px 14px -3px rgba(2, 2, 2, 0.08);
+  transform-origin: center center;
+  will-change: transform;
+  pointer-events: auto;
+  cursor: pointer;
+  transition: box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  outline: 1px solid rgba(255, 255, 255, 0.85);
+}
+
+.gallery-image-card:hover {
+  box-shadow: 0 28px 60px -8px rgba(29, 60, 45, 0.32), 0 10px 20px -3px rgba(0, 0, 0, 0.12);
+  outline: 2px solid #C9A468;
+}
+
+.gallery-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: inherit;
+  user-select: none;
+  -webkit-user-drag: none;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gallery-image-card:hover .gallery-image {
+  transform: scale(1.06);
+}
+
+.gallery-image-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 65%, rgba(2, 2, 2, 0.22) 100%);
+  pointer-events: none;
+}
+
+@media (max-width: 1400px) {
+  :root {
+    --wheel-radius: 250px;
+    --card-width: 132px;
+    --card-height: 164px;
+    --card-radius: 16px;
+  }
+  .wheel-orbit-wrapper {
+    left: 66%;
+  }
+}
+
+@media (max-width: 1199px) {
+  :root {
+    --wheel-radius: 215px;
+    --card-width: 114px;
+    --card-height: 142px;
+    --card-radius: 14px;
+  }
+  .wheel-banner-content {
+    max-width: 36vw;
+  }
+}
+
+@media (max-width: 991px) {
+  :root {
+    --wheel-radius: 165px;
+    --card-width: 88px;
+    --card-height: 110px;
+    --card-radius: 12px;
+  }
+  .wheel-banner-stage {
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 56px 4vw 36px;
+    height: auto;
+    min-height: 82vh;
+  }
+  .wheel-banner-content {
+    max-width: 100%;
+    text-align: center;
+    margin-left: 0;
+  }
+  .wheel-banner-desc {
+    margin: 0 auto 24px;
+  }
+  .button-group {
+    justify-content: center;
+  }
+  .wheel-orbit-wrapper {
+    position: relative;
+    left: auto;
+    top: auto;
+    margin: 190px auto 150px;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --wheel-radius: 125px;
+    --card-width: 68px;
+    --card-height: 85px;
+    --card-radius: 10px;
+  }
+  .wheel-orbit-wrapper {
+    margin: 150px auto 120px;
+  }
+}
+
