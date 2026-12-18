@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react'
 import ContactCTA from '../components/ContactCTA.jsx'
 import ExploreBrief from '../components/ExploreBrief.jsx'
 import FeaturedProjects from '../components/FeaturedProjects.jsx'
+import LatestWorksHover from '../components/LatestWorksHover.jsx'
 import Footer from '../components/Footer.jsx'
 import Header from '../components/Header.jsx'
 import HeroSection from '../components/HeroSection.jsx'
@@ -80,6 +81,7 @@ export default function Home() {
         <HeroSection />
         <AboutSection />
         <FeaturedProjects onScrollTo={handleScrollTo} />
+        <LatestWorksHover />
         <ExploreBrief />
         <ServicesSection />
         <MarqueeClients />
