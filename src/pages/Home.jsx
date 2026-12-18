@@ -8,6 +8,7 @@ import FeaturedProjects from '../components/FeaturedProjects.jsx'
 import Footer from '../components/Footer.jsx'
 import Header from '../components/Header.jsx'
 import HeroSection from '../components/HeroSection.jsx'
+import AboutSection from '../components/AboutSection.jsx'
 import InstagramSection from '../components/InstagramSection.jsx'
 import MarqueeClients from '../components/MarqueeClients.jsx'
 import ServicesSection from '../components/ServicesSection.jsx'
@@ -60,6 +61,14 @@ export default function Home() {
     }
   }, [menuOpen])
 
+  function handleScrollTo(targetY) {
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(targetY, { duration: 1.1 })
+    } else {
+      window.scrollTo({ top: targetY, behavior: 'smooth' })
+    }
+  }
+
   return (
     <div id="top" className="app-shell">
       <SplitMenu isOpen={menuOpen} onClose={() => setMenuOpen(false)} />
@@ -69,7 +78,8 @@ export default function Home() {
       />
       <main>
         <HeroSection />
-        <FeaturedProjects />
+        <AboutSection />
+        <FeaturedProjects onScrollTo={handleScrollTo} />
         <ExploreBrief />
         <ServicesSection />
         <MarqueeClients />

@@ -21,10 +21,6 @@
   --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-serif: 'Cormorant Garamond', Georgia, serif;
   --font-mono: 'Manrope', sans-serif;
-  --wheel-radius: 275px;
-  --card-width: 146px;
-  --card-height: 180px;
-  --card-radius: 18px;
   --ms-gutter: max(36px, calc((88vw - 1440px) / 2));
   --ms-container-pad: calc(var(--ms-gutter) + 3vw);
 }

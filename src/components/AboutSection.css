@@ -1,0 +1,144 @@
+.ms-about-sec {
+  padding-top: clamp(5rem, 9vw, 8.5rem);
+  padding-bottom: clamp(5rem, 9vw, 8.5rem);
+  background: #FFFFFF;
+  color: #141518;
+  overflow-x: clip;
+}
+
+.ms-about-heading {
+  margin: 0 0 clamp(2.75rem, 5vw, 4.5rem);
+  text-align: center;
+  font-family: var(--font-serif);
+  font-size: clamp(2.6rem, 5vw, 4.75rem);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  color: #141518;
+}
+
+.ms-about-heading-word {
+  display: inline-block;
+  margin: 0 0.14em;
+}
+
+.ms-about-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1rem, 2.2vw, 2.25rem);
+  width: 100%;
+  margin: 0 auto clamp(2.75rem, 5vw, 4.25rem);
+}
+
+.ms-about-side {
+  font-family: var(--font-serif);
+  font-size: clamp(1.3rem, 2.2vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #141518;
+  white-space: nowrap;
+  flex-shrink: 0;
+  will-change: transform, opacity;
+}
+
+.ms-about-media {
+  position: relative;
+  width: 32%;
+  max-height: 440px;
+  aspect-ratio: 16 / 10;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #141518;
+  flex-shrink: 0;
+  will-change: width, border-radius;
+}
+
+.ms-about-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  will-change: transform;
+}
+
+.ms-about-body {
+  max-width: 760px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.ms-about-desc {
+  margin: 0 0 1.15rem;
+  font-family: var(--font-sans);
+  font-size: clamp(0.95rem, 1.1vw, 1.05rem);
+  line-height: 1.7;
+  color: #4b5058;
+  text-wrap: balance;
+}
+
+.ms-about-tagline {
+  margin: 1.75rem 0 1.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #1D3C2D;
+}
+
+.ms-about-cta {
+  font-family: var(--font-sans);
+}
+
+@media (max-width: 991px) {
+  .ms-about-side {
+    font-size: clamp(1.05rem, 2vw, 1.55rem);
+    letter-spacing: 0.06em;
+  }
+
+  .ms-about-media {
+    width: 40%;
+  }
+}
+
+@media (max-width: 767px) {
+  .ms-about-sec {
+    padding-top: 3.5rem;
+    padding-bottom: 3.5rem;
+  }
+
+  .ms-about-heading {
+    margin-bottom: 2rem;
+    font-size: clamp(2.1rem, 8.5vw, 2.75rem);
+  }
+
+  .ms-about-stage {
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 2.25rem;
+  }
+
+  .ms-about-media {
+    width: 88%;
+    max-height: 280px;
+    border-radius: 12px;
+  }
+
+  .ms-about-side {
+    font-size: 1.2rem;
+    letter-spacing: 0.08em;
+  }
+
+  .ms-about-desc {
+    font-size: 0.94rem;
+    line-height: 1.65;
+    text-wrap: pretty;
+  }
+
+  .ms-about-tagline {
+    margin: 1.35rem 0 1.25rem;
+    font-size: 0.72rem;
+  }
+}

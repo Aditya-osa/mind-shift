@@ -18,7 +18,7 @@
   justify-content: space-between;
   gap: 2rem;
   flex-wrap: wrap;
-  margin-bottom: clamp(2.5rem, 4.5vw, 4rem);
+  margin-bottom: clamp(3rem, 5vw, 4.5rem);
 }
 
 .ms-sec-head-copy {
@@ -50,7 +50,7 @@
 }
 
 .ms-sec-desc {
-  margin: 1rem 0 0;
+  margin: 1.25rem 0 0;
   max-width: 560px;
   font-size: 1rem;
   line-height: 1.65;
@@ -89,47 +89,98 @@
   border-color: #A4B58A;
 }
 
-/* SECTION 02: Featured Projects (Interactive Cinematic Showcase) */
+/* SECTION 02: Featured Projects (Scroll-Driven Showcase) */
+.ms-fp-pin .ms-sec-head {
+  margin-bottom: clamp(1.75rem, 3vw, 2.75rem);
+}
+
 .ms-fp-layout {
   display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
-  gap: clamp(2rem, 4vw, 4rem);
+  grid-template-columns: 65fr 35fr;
+  gap: clamp(1.75rem, 3.5vw, 3.5rem);
   align-items: center;
+  min-height: 0;
 }
 
 .ms-fp-stage {
   position: relative;
-  aspect-ratio: 16 / 11;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  max-height: clamp(340px, calc(100vh - 330px), 620px);
   border-radius: 18px;
   overflow: hidden;
   background: #080808;
 }
 
 .ms-fp-image {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
-  will-change: transform, clip-path;
+  will-change: transform, clip-path, opacity;
 }
 
 .ms-fp-badge {
   position: absolute;
+  z-index: 5;
   top: 1.25rem;
   left: 1.25rem;
   padding: 0.35rem 0.85rem;
   border-radius: 999px;
-  background: rgba(8, 8, 8, 0.72);
+  background: rgba(8, 8, 8, 0.75);
   color: #F4F0E8;
   font-size: 0.74rem;
   font-weight: 600;
   letter-spacing: 0.1em;
 }
 
+.ms-fp-title-mask {
+  overflow: hidden;
+  margin-bottom: 0.55rem;
+}
+
+.ms-fp-active-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 2.3vw, 2.2rem);
+  font-weight: 600;
+  line-height: 1.12;
+  color: #080808;
+}
+
+.ms-fp-mobile-stack {
+  display: none;
+}
+
+.ms-fp-mobile-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(8, 8, 8, 0.1);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.ms-fp-mobile-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+}
+
+.ms-fp-mobile-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ms-fp-mobile-body {
+  padding: 1.35rem;
+}
+
 .ms-fp-panel {
   display: flex;
   flex-direction: column;
-  gap: 1.75rem;
+  gap: 1.25rem;
 }
 
 .ms-fp-tabs {
@@ -142,7 +193,7 @@
   border: 0;
   border-bottom: 1px solid rgba(8, 8, 8, 0.12);
   background: transparent;
-  padding: 1.05rem 0;
+  padding: 0.82rem 0;
   text-align: left;
   cursor: pointer;
   display: flex;
@@ -183,7 +234,7 @@
 }
 
 .ms-fp-detail {
-  min-height: 150px;
+  min-height: 0;
 }
 
 .ms-fp-scope {
@@ -379,23 +430,37 @@
 }
 
 .ms-client-item {
-  border: 0;
-  background: transparent;
-  padding: 0;
+  border: 2px solid transparent;
+  background: #FFFFFF;
+  border-radius: 16px;
+  width: clamp(230px, 24vw, 310px);
+  height: clamp(128px, 13vw, 170px);
+  padding: 0.25rem 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
   cursor: pointer;
-  font-family: var(--font-serif);
-  font-size: clamp(2.25rem, 4.5vw, 4rem);
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  color: rgba(244, 240, 232, 0.55);
-  transition: color 0.2s ease, transform 0.2s ease;
-  white-space: nowrap;
+  opacity: 0.88;
+  transition: opacity 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
 .ms-client-item:hover,
 .ms-client-item.is-selected {
-  color: #A4B58A;
+  opacity: 1;
+  border-color: #A4B58A;
   transform: translateY(-2px);
+}
+
+.ms-client-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.ms-client-logo.is-inverted {
+  filter: invert(1);
 }
 
 .ms-client-note {
@@ -565,8 +630,24 @@
   color: #B8B8B0;
 }
 
+@media (max-width: 1199px) {
+  .ms-fp-layout {
+    grid-template-columns: 56fr 44fr;
+    gap: 2rem;
+  }
+}
+
 @media (max-width: 991px) {
-  .ms-fp-layout,
+  .ms-fp-layout {
+    display: none;
+  }
+
+  .ms-fp-mobile-stack {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
   .ms-brief-layout,
   .ms-studios-layout,
   .ms-srv-grid {

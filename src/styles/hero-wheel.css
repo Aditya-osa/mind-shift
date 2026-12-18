@@ -1,10 +1,16 @@
 /* Scroll-Driven Circular Orbit Gallery Wheel Banner */
+:root {
+  --wheel-radius: 275px;
+  --card-width: 146px;
+  --card-height: 180px;
+  --card-radius: 18px;
+}
+
 .wheel-banner-section {
   position: relative;
   width: 100%;
   background-color: #F6F4EF;
-  overflow-x: clip;
-  overflow-y: visible;
+  overflow: clip;
 }
 
 .wheel-banner-stage {
@@ -209,6 +215,9 @@
     --card-height: 164px;
     --card-radius: 16px;
   }
+  .wheel-banner-stage {
+    min-height: 760px;
+  }
   .wheel-orbit-wrapper {
     left: 66%;
   }
@@ -216,13 +225,20 @@
 
 @media (max-width: 1199px) {
   :root {
-    --wheel-radius: 215px;
-    --card-width: 114px;
-    --card-height: 142px;
+    --wheel-radius: 205px;
+    --card-width: 108px;
+    --card-height: 134px;
     --card-radius: 14px;
   }
+  .wheel-banner-stage {
+    min-height: 700px;
+  }
+  .wheel-orbit-wrapper {
+    left: 70%;
+  }
   .wheel-banner-content {
-    max-width: 36vw;
+    max-width: 38vw;
+    margin-left: 1.5vw;
   }
 }
 
@@ -237,7 +253,7 @@
     flex-direction: column;
     justify-content: flex-start;
     align-items: center;
-    padding: 56px 4vw 36px;
+    padding: 48px 4vw 40px;
     height: auto;
     min-height: 82vh;
   }
@@ -256,19 +272,47 @@
     position: relative;
     left: auto;
     top: auto;
-    margin: 190px auto 150px;
+    margin: calc(var(--wheel-radius) + var(--card-height) / 2 + 24px) auto
+      calc(var(--wheel-radius) + var(--card-height) / 2 + 16px);
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --wheel-radius: 140px;
+    --card-width: 76px;
+    --card-height: 96px;
+    --card-radius: 11px;
+  }
+  .wheel-banner-stage {
+    padding: 36px 20px 32px;
   }
 }
 
 @media (max-width: 480px) {
   :root {
-    --wheel-radius: 125px;
-    --card-width: 68px;
-    --card-height: 85px;
+    --wheel-radius: 118px;
+    --card-width: 64px;
+    --card-height: 80px;
     --card-radius: 10px;
   }
-  .wheel-orbit-wrapper {
-    margin: 150px auto 120px;
+  .wheel-banner-heading {
+    font-size: clamp(2rem, 8.5vw, 2.6rem);
+  }
+  .wheel-banner-desc {
+    font-size: 14.5px;
+  }
+}
+
+@media (max-width: 360px) {
+  :root {
+    --wheel-radius: 96px;
+    --card-width: 54px;
+    --card-height: 68px;
+    --card-radius: 8px;
+  }
+  .wheel-banner-heading {
+    font-size: 1.85rem;
   }
 }
 

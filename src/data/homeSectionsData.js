@@ -7,6 +7,11 @@ import wheel1 from '../assets/wheel/wheel-1.jpg'
 import wheel2 from '../assets/wheel/wheel-2.jpg'
 import wheel3 from '../assets/wheel/wheel-3.jpg'
 import wheel4 from '../assets/wheel/wheel-4.jpg'
+import logoTajMahalPalace from '../assets/image copy 5.png'
+import logoLeelaMumbai from '../assets/image copy 6.png'
+import logoItcGrandGoa from '../assets/image copy 7.png'
+import logoTajPalaceDelhi from '../assets/image copy 8.png'
+import logoJwMarriottMumbai from '../assets/image copy 9.png'
 
 export const FEATURED_PROJECTS = [
   {
@@ -112,11 +117,32 @@ export const SERVICES_LIST = [
 ]
 
 export const MARQUEE_CLIENTS = [
-  { name: 'TAJ', note: 'Heritage & Flagship Hospitality' },
-  { name: 'THE LEELA', note: 'Palace & Destination Retreats' },
-  { name: 'MARRIOTT', note: 'Global Luxury & Lifestyle' },
-  { name: 'ITC HOTELS', note: 'Responsible Luxury Experiences' },
-  { name: 'HYATT', note: 'Contemporary Urban & Resort Stays' },
+  {
+    name: 'TAJ PALACE, NEW DELHI',
+    logo: logoTajPalaceDelhi,
+    note: 'Heritage & Flagship Hospitality',
+  },
+  {
+    name: 'THE LEELA MUMBAI',
+    logo: logoLeelaMumbai,
+    note: 'Palace & Destination Retreats',
+  },
+  {
+    name: 'JW MARRIOTT MUMBAI',
+    logo: logoJwMarriottMumbai,
+    note: 'Global Luxury & Lifestyle',
+  },
+  {
+    name: 'ITC GRAND GOA',
+    logo: logoItcGrandGoa,
+    invert: true,
+    note: 'Responsible Luxury Experiences',
+  },
+  {
+    name: 'THE TAJ MAHAL PALACE, MUMBAI',
+    logo: logoTajMahalPalace,
+    note: 'Iconic Luxury & Landmark Stays',
+  },
 ]
 
 export const SOCIAL_REELS = [

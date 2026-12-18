@@ -27,9 +27,11 @@ function getWheelRadius() {
   if (!Number.isNaN(parsed) && parsed > 0) return parsed
 
   const w = window.innerWidth
-  if (w <= 480) return 125
+  if (w <= 360) return 96
+  if (w <= 480) return 118
+  if (w <= 640) return 140
   if (w <= 991) return 165
-  if (w <= 1199) return 215
+  if (w <= 1199) return 205
   if (w <= 1400) return 250
   return 275
 }

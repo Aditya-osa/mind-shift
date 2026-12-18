@@ -33,12 +33,18 @@ export default function MarqueeClients() {
             <button
               key={`${client.name}-${idx}`}
               type="button"
+              aria-label={client.name}
               className={`ms-client-item ${
                 selectedClient.name === client.name ? 'is-selected' : ''
               }`}
               onClick={() => setSelectedClient(client)}
             >
-              {client.name}
+              <img
+                src={client.logo}
+                alt={client.name}
+                className={`ms-client-logo ${client.invert ? 'is-inverted' : ''}`}
+                loading="lazy"
+              />
             </button>
           ))}
         </div>
